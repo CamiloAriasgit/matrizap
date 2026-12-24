@@ -10,10 +10,12 @@ export default function HomePage() {
   return (
     <main className="flex min-h-screen flex-col justify-end lg:items-center lg:justify-center bg-neutral-950 px-6 pb-4 lg:pb-0 text-neutral-100">
       <div className="w-full max-w-xl space-y-6 lg:text-center">
-        <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">
-          matrizapp
-        </p>
-        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
+        <div className="flex">
+          <p className="text-xs uppercase tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-400 to-blue-400">
+            HI matrizapp
+          </p>
+        </div>
+        <h1 className="text-4xl tracking-tighter sm:text-5xl">
           Matriz de Eisenhower sin ruido.
         </h1>
         <p className="mx-auto max-w-md text-sm text-neutral-400">

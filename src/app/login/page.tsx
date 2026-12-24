@@ -36,7 +36,7 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4 text-neutral-100">
       <div className="w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6">
-        <h1 className="text-2xl font-semibold">Iniciar sesión</h1>
+        <h1 className="text-2xl">Iniciar sesión</h1>
 
         <form onSubmit={handleLogin} className="mt-5 space-y-4">
           <div>
@@ -48,7 +48,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2.5 text-sm outline-none focus:border-neutral-500"
+              className="w-full rounded-lg bg-neutral-800 px-3.5 py-2.5 text-sm outline-none focus:border-neutral-500"
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function LoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2.5 text-sm outline-none focus:border-neutral-500"
+              className="w-full rounded-lg bg-neutral-800 px-3.5 py-2.5 text-sm outline-none focus:border-neutral-500"
             />
           </div>
 
@@ -70,7 +70,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200 disabled:opacity-50"
+            className="w-full rounded-full bg-white px-4 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200 disabled:opacity-50"
           >
             {loading ? "Entrando..." : "Entrar"}
           </button>
@@ -79,7 +79,7 @@ export default function LoginPage() {
         <p className="mt-4 text-center text-xs text-neutral-400">
           ¿Nuevo aquí?{" "}
           <Link href="/" className="text-white underline">
-            Crear cuenta con palabra clave
+            Crear cuenta
           </Link>
         </p>
       </div>
