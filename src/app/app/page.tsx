@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { EisenhowerMatrix } from "@/components/EisenhowerMatrix";
 
+export const instant = false;
+
 export default async function AppPage() {
   const supabase = await createClient();
   const {
