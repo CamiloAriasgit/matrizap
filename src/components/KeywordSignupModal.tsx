@@ -184,16 +184,16 @@ export function KeywordSignupModal({ open, onClose }: Props) {
             <TopBlueIndeterminateBar visible={isBusy} />
 
             {/* Contenedor fijo justo debajo de la barra superior */}
-            <div className="fixed inset-x-0 top-[3px] z-40 flex items-center justify-start gap-3 border-b border-neutral-700 px-6 py-4.5">
+            <div className="fixed inset-x-0 top-[3px] z-40 flex items-center justify-start gap-3 border-b border-neutral-700 px-6 py-4">
                 <Image
                     src="/images/app-logo.png"
                     alt="Logo de Matrizap"
                     width={20}
                     height={20}
                     priority
-                    className="h-5.5 w-5.5 shrink-0 rounded-sm object-contain"
+                    className="h-5 w-5 shrink-0 rounded-sm object-contain"
                 />
-                <p className="text-md text-neutral-400">iniciar sesion en matrizap</p>
+                <p className="text-md text-neutral-300">iniciar sesion en matrizap</p>
             </div>
 
             {/* Barra superior de navegación (desplazada bajo el contenedor fijo) */}
@@ -224,7 +224,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                 <h2 className="mb-4 text-4xl font-light tracking-tight">
                                     Sing in
                                 </h2>
-                                <p className="mt-1.5 text-md text-neutral-400">
+                                <p className="mt-1.5 text-md text-neutral-300">
                                     to continue to <span className="text-[#a9c8fc]">Matrizap</span>
                                 </p>
                             </div>
@@ -246,11 +246,11 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                 <p className="text-md text-[#a9c8fc]">
                                     Email válido
                                 </p>
-                                <p className="text-md pt-9 text-neutral-400">
-                                    En los siguientes enlaces tambien leer nuestra <span className="text-[#a9c8fc]">Política de Privacidad</span> y <span className="text-[#a9c8fc]">Terminos de Servicio</span>
+                                <p className="text-md pt-9 text-neutral-300">
+                                    En los siguientes enlaces puedes leer nuestra <span className="text-[#a9c8fc]">Política de Privacidad</span> y <span className="text-[#a9c8fc]">Terminos de Servicio</span>.
                                 </p>
 
-                                <div className="flex items-center justify-between gap-4 pt-2">
+                                <div className="flex items-center justify-between gap-4 pt-7">
                                     <a
                                         href="#"
                                         className="text-md text-[#a9c8fc] transition"
