@@ -210,7 +210,6 @@ export function KeywordSignupModal({ open, onClose }: Props) {
               className="rounded-lg p-2 text-neutral-400 transition hover:bg-neutral-900 hover:text-white disabled:opacity-40"
               aria-label="Volver"
             >
-              <ArrowLeft className="h-5 w-5" />
             </button>
           )}
         </div>
@@ -226,14 +225,14 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                   Crear cuenta
                 </h2>
                 <p className="mt-1.5 text-sm text-neutral-400">
-                  Ingresa tu correo para empezar.
+                  to continue to <span className="text-[#a9c8fc]">Matrizap</span>
                 </p>
               </div>
 
               <form onSubmit={handleEmailNext} className="space-y-5">
                 <FloatingBorderInput
                   id="signup-email"
-                  label="Correo electrónico"
+                  label="Email"
                   type="email"
                   autoComplete="email"
                   autoFocus
@@ -255,9 +254,9 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={isBusy}
-                    className="rounded-full bg-[#a9c8fc] px-6 py-3 text-sm font-medium text-[#163771] transition hover:bg-[#a9c8fc]/90 disabled:opacity-60"
+                    className="rounded-full bg-[#a9c8fc] px-6 py-2.5 text-sm font-medium text-[#163771] transition hover:bg-[#a9c8fc]/90 disabled:opacity-60"
                   >
-                    {checkingEmail ? "Verificando correo..." : "Siguiente"}
+                    {checkingEmail ? "Next" : "Next"}
                   </button>
                 </div>
               </form>
@@ -300,7 +299,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                     disabled={isBusy}
                     className="rounded-full bg-[#a9c8fc] px-6 py-3 text-sm font-medium text-[#163771] transition hover:bg-[#a9c8fc]/90 disabled:opacity-50"
                   >
-                    {loading ? "Verificando y guardando..." : "Continuar a contraseña"}
+                    {loading ? "Next" : "Next"}
                   </button>
                 </div>
               </form>
