@@ -116,212 +116,241 @@ export function EisenhowerMatrix({
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 text-neutral-100">
-      <header className="flex flex-col gap-4 pb-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-2">
-          <p className="truncate text-xs text-neutral-400">
-            {userEmail}
-            <span className="hidden text-neutral-200">
-              {currentMembership?.keyword || "—"}
-            </span>
-          </p>
+    <div className="min-h-dvh bg-[#fff2e3] text-neutral-800">
+      <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 py-6 md:py-10">
+        <header className="flex flex-col gap-3 border-b border-neutral-800/15 pb-5 md:flex-row md:items-end md:justify-between">
+          <div className="space-y-1">
+            <p className="truncate font-serif text-xs tracking-[0.10em] text-neutral-500">
+              {userEmail}
+              <span className="hidden text-neutral-700">
+                {currentMembership?.keyword || "—"}
+              </span>
+            </p>
 
-          <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-medium sm:text-3xl">
-              Matriz de Eisenhower
-            </h1>
+            <div className="flex items-center justify-between gap-3">
+              <h1 className="text-3xl font-light tracking-tighter text-neutral-700 sm:text-4xl">
+                Matriz de Eisenhower.
+              </h1>
 
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="rounded-lg text-neutral-200 transition hover:bg-neutral-800 md:hidden"
-              aria-label="Abrir opciones de espacio y sesión"
-              aria-expanded={menuOpen}
-            >
-              <MoreVertical className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <select
-            value={activeTenantId}
-            onChange={(e) => setActiveTenantId(e.target.value)}
-            className="rounded-lg bg-neutral-900 px-3 py-2 text-sm outline-none"
-          >
-            {memberships.map((m) => (
-              <option key={m.tenant_id} value={m.tenant_id}>
-                {m.tenants?.name ?? m.tenant_id}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="flex items-center gap-1.5 rounded-lg border border-neutral-800 px-3 py-1.5 text-sm text-neutral-300 hover:bg-neutral-900"
-          >
-            <LogOut className="h-4 w-4" />
-            Salir
-          </button>
-        </div>
-      </header>
-
-      {/* Modal / ventanita móvil */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm md:hidden"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div
-            className="w-full max-w-sm space-y-5 rounded-2xl bg-[#101010] p-5 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-neutral-400">Opciones</p>
-                <h2 className="text-base font-medium">Espacio y sesión</h2>
-              </div>
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-900 hover:text-white"
-                aria-label="Cerrar menú"
+                onClick={() => setMenuOpen(true)}
+                className="rounded-full p-2 text-neutral-700 transition hover:bg-neutral-800/10 md:hidden"
+                aria-label="Abrir opciones de espacio y sesión"
+                aria-expanded={menuOpen}
               >
-                <X className="h-4 w-4" />
+                <MoreVertical className="h-5 w-5" />
               </button>
             </div>
+          </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="mobile-tenant-select"
-                className="block text-xs text-neutral-400"
-              >
-                Espacio activo
-              </label>
-              <select
-                id="mobile-tenant-select"
-                value={activeTenantId}
-                onChange={(e) => {
-                  setActiveTenantId(e.target.value);
-                  setMenuOpen(false);
-                }}
-                className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-3 text-sm outline-none focus:border-neutral-600"
-              >
-                {memberships.map((m) => (
-                  <option key={m.tenant_id} value={m.tenant_id}>
-                    {m.tenants?.name ?? m.tenant_id}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="hidden items-center gap-3 md:flex">
+            <select
+              value={activeTenantId}
+              onChange={(e) => setActiveTenantId(e.target.value)}
+              className="border-b border-neutral-800/25 bg-transparent px-2 py-1.5 text-sm text-neutral-800 outline-none transition focus:border-neutral-800"
+            >
+              {memberships.map((m) => (
+                <option
+                  key={m.tenant_id}
+                  value={m.tenant_id}
+                  className="bg-[#fff2e3]"
+                >
+                  {m.tenants?.name ?? m.tenant_id}
+                </option>
+              ))}
+            </select>
 
             <button
               type="button"
               onClick={handleSignOut}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-neutral-800 px-4 py-2.5 text-sm text-neutral-200 transition hover:bg-neutral-900"
+              className="flex items-center gap-1.5 rounded-full border border-neutral-800/20 px-4 py-1.5 text-sm font-medium text-neutral-800 transition hover:bg-neutral-800/5"
             >
               <LogOut className="h-4 w-4" />
               Salir
             </button>
           </div>
-        </div>
-      )}
+        </header>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {QUADRANTS.map((q) => {
-          const qTasks = visibleTasks.filter((t) => t.quadrant === q.id);
-
-          return (
-            <section
-              key={q.id}
-              className="flex flex-col rounded-xl bg-neutral-900/60 p-4"
+        {/* Hoja / menú móvil anclado abajo */}
+        {menuOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-950/40 backdrop-blur-[2px] md:hidden"
+            onClick={() => setMenuOpen(false)}
+          >
+            <div
+              className="w-full space-y-5 rounded-t-3xl bg-[#fff2e3] px-6 pt-5 pb-7 text-neutral-800 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-baseline justify-between">
+              <div className="flex items-center justify-between border-b border-neutral-800/15 pb-3">
                 <div>
-                  <h2 className="">{q.title}</h2>
-                  <p className="text-xs text-neutral-400">{q.subtitle}</p>
+                  <p className="font-serif text-xs tracking-[0.10em] text-neutral-500">
+                    Opciones
+                  </p>
+                  <h2 className="text-lg font-light text-neutral-800">
+                    Espacio y sesión
+                  </h2>
                 </div>
-                <span className="text-xs text-neutral-500">{qTasks.length}</span>
-              </div>
-
-              <div className="mb-3 flex gap-2">
-                <input
-                  value={drafts[q.id]}
-                  onChange={(e) =>
-                    setDrafts((prev) => ({ ...prev, [q.id]: e.target.value }))
-                  }
-                  onKeyDown={(e) => e.key === "Enter" && addTask(q.id)}
-                  placeholder="Nueva tarea..."
-                  className="flex-1 rounded-lg bg-neutral-900 px-3 py-2 text-sm outline-none focus:border-neutral-500"
-                />
                 <button
                   type="button"
-                  onClick={() => addTask(q.id)}
-                  className="rounded-lg bg-neutral-700 px-3 py-2 text-white hover:bg-neutral-600"
-                  aria-label={`Agregar a ${q.title}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-full p-1.5 text-neutral-600 transition hover:bg-neutral-800/10 hover:text-neutral-900"
+                  aria-label="Cerrar menú"
                 >
-                  <Plus className="h-4 w-4" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <ul className="space-y-2 pt-4">
-                {qTasks.map((task) => (
-                  <li
-                    key={task.id}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-neutral-900 px-3 py-2 text-sm"
+              <div className="space-y-1">
+                <label
+                  htmlFor="mobile-tenant-select"
+                  className="block font-serif text-xs text-neutral-500"
+                >
+                  Espacio activo
+                </label>
+                <select
+                  id="mobile-tenant-select"
+                  value={activeTenantId}
+                  onChange={(e) => {
+                    setActiveTenantId(e.target.value);
+                    setMenuOpen(false);
+                  }}
+                  className="w-full border-b border-neutral-800/25 bg-transparent py-2.5 text-sm text-neutral-800 outline-none focus:border-neutral-800"
+                >
+                  {memberships.map((m) => (
+                    <option
+                      key={m.tenant_id}
+                      value={m.tenant_id}
+                      className="bg-[#fff2e3]"
+                    >
+                      {m.tenants?.name ?? m.tenant_id}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-neutral-800 px-5 py-3 text-sm font-medium text-neutral-100 transition hover:bg-neutral-700"
+              >
+                <LogOut className="h-4 w-4" />
+                Salir
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-auto grid gap-8 pt-6 md:mt-0 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
+          {QUADRANTS.map((q) => {
+            const qTasks = visibleTasks.filter((t) => t.quadrant === q.id);
+
+            return (
+              <section
+                key={q.id}
+                className="flex flex-col border-b border-neutral-800/15 pb-6 md:border-b-0 md:border-t md:border-neutral-800/15 md:pt-5 md:pb-2"
+              >
+                <div className="mb-3 flex items-baseline justify-between">
+                  <div>
+                    <h2 className="text-lg font-normal tracking-tight text-neutral-800">
+                      {q.title}
+                    </h2>
+                    <p className="font-serif text-xs text-neutral-500">
+                      {q.subtitle}
+                    </p>
+                  </div>
+                  <span className="text-xs text-neutral-500">
+                    {qTasks.length}
+                  </span>
+                </div>
+
+                <div className="flex items-end gap-2 border-b border-neutral-800/20 pb-1.5 focus-within:border-neutral-800">
+                  <input
+                    value={drafts[q.id]}
+                    onChange={(e) =>
+                      setDrafts((prev) => ({
+                        ...prev,
+                        [q.id]: e.target.value,
+                      }))
+                    }
+                    onKeyDown={(e) => e.key === "Enter" && addTask(q.id)}
+                    placeholder="Nueva tarea..."
+                    className="flex-1 bg-transparent py-1.5 text-sm text-neutral-800 placeholder:text-neutral-400 outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => addTask(q.id)}
+                    className="rounded-full bg-neutral-800 p-2 text-neutral-100 transition hover:bg-neutral-700"
+                    aria-label={`Agregar a ${q.title}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => toggleTask(task)}
-                      className="flex flex-1 items-center gap-2.5 text-left"
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <ul className="mt-3 divide-y divide-neutral-800/10">
+                  {qTasks.map((task) => (
+                    <li
+                      key={task.id}
+                      className="flex items-center justify-between gap-2 py-2.5 text-sm"
                     >
-                      <span
-                        className={`flex h-4 w-4 items-center justify-center rounded border ${
-                          task.completed
-                            ? "border-white bg-white text-neutral-950"
-                            : "border-neutral-600"
-                        }`}
+                      <button
+                        type="button"
+                        onClick={() => toggleTask(task)}
+                        className="flex flex-1 items-center gap-2.5 text-left"
                       >
-                        {task.completed && <Check className="h-3 w-3" />}
-                      </span>
-                      <span
-                        className={
-                          task.completed ? "line-through text-neutral-500" : ""
+                        <span
+                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
+                            task.completed
+                              ? "border-neutral-800 bg-neutral-800 text-neutral-100"
+                              : "border-neutral-800/35"
+                          }`}
+                        >
+                          {task.completed && <Check className="h-3 w-3" />}
+                        </span>
+                        <span
+                          className={
+                            task.completed
+                              ? "text-neutral-400 line-through"
+                              : "text-neutral-800"
+                          }
+                        >
+                          {task.title}
+                        </span>
+                      </button>
+
+                      <select
+                        value={task.quadrant}
+                        onChange={(e) =>
+                          moveTask(task.id, e.target.value as Quadrant)
                         }
+                        className="bg-transparent px-1.5 py-1 text-xs text-neutral-600 outline-none transition focus:text-neutral-900"
                       >
-                        {task.title}
-                      </span>
-                    </button>
+                        {QUADRANTS.map((opt) => (
+                          <option
+                            key={opt.id}
+                            value={opt.id}
+                            className="bg-[#fff2e3]"
+                          >
+                            {opt.title}
+                          </option>
+                        ))}
+                      </select>
 
-                    <select
-                      value={task.quadrant}
-                      onChange={(e) =>
-                        moveTask(task.id, e.target.value as Quadrant)
-                      }
-                      className="rounded-lg bg-neutral-900 px-2 py-1 text-xs text-neutral-300"
-                    >
-                      {QUADRANTS.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.title}
-                        </option>
-                      ))}
-                    </select>
-
-                    <button
-                      type="button"
-                      onClick={() => deleteTask(task.id)}
-                      className="p-1 text-neutral-500 hover:text-red-400"
-                      aria-label="Eliminar tarea"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+                      <button
+                        type="button"
+                        onClick={() => deleteTask(task.id)}
+                        className="rounded-full p-1 text-neutral-400 transition hover:bg-neutral-800/5 hover:text-red-600"
+                        aria-label="Eliminar tarea"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
