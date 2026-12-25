@@ -8,7 +8,7 @@ export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <main className="flex min-h-dvh flex-col justify-between lg:items-center lg:justify-center bg-[#fff2e3] px-6 pb-4 pt-6 lg:py-0 text-neutral-100">
+    <main className="flex min-h-dvh flex-col justify-between bg-[#fff2e3] px-6 pb-4 pt-6 text-neutral-100 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12 lg:py-10">
       <style jsx>{`
         @keyframes slowOrbit {
           from {
@@ -78,12 +78,12 @@ export default function HomePage() {
         }
       `}</style>
 
-      {/* Friso superior en móvil: 4 columnas #d48a54 con secuencia vertical de motivos */}
+      {/* Friso de 4 columnas #d48a54: arriba en móvil, derecha en desktop */}
       <div
         aria-hidden="true"
-        className="grid w-full flex-1 grid-cols-4 gap-2 pb-6 lg:hidden"
+        className="grid w-full flex-1 grid-cols-4 gap-2 pb-6 lg:order-2 lg:col-span-6 lg:h-[82dvh] lg:max-h-[760px] lg:flex-none lg:gap-3 lg:pb-0"
       >
-        {/* Columna 1: Ciencia (órbitas, cadena, retícula) */}
+        {/* Columna 1: Ciencia */}
         <div className="h-full bg-[#d48a54] px-1.5 py-3 text-neutral-950/75">
           <svg
             viewBox="0 0 80 340"
@@ -130,7 +130,7 @@ export default function HomePage() {
           </svg>
         </div>
 
-        {/* Columna 2: Historia (astrolabio, meridianos, cronología) */}
+        {/* Columna 2: Historia */}
         <div className="h-full bg-[#d48a54] px-1.5 py-3 text-neutral-950/75">
           <svg
             viewBox="0 0 80 340"
@@ -161,7 +161,7 @@ export default function HomePage() {
           </svg>
         </div>
 
-        {/* Columna 3: Matemática (espiral, seno, compás/polígono) */}
+        {/* Columna 3: Matemática */}
         <div className="h-full bg-[#d48a54] px-1.5 py-3 text-neutral-950/75">
           <svg
             viewBox="0 0 80 340"
@@ -196,7 +196,7 @@ export default function HomePage() {
           </svg>
         </div>
 
-        {/* Columna 4: Astronomía (fases, constelación, eclipses) */}
+        {/* Columna 4: Astronomía */}
         <div className="h-full bg-[#d48a54] px-1.5 py-3 text-neutral-950/75">
           <svg
             viewBox="0 0 80 340"
@@ -233,21 +233,21 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Bloque inferior / centrado */}
-      <div className="w-full max-w-xl space-y-4 lg:flex lg:flex-col lg:items-center lg:text-center">
-        <div className="flex lg:justify-center">
-          <p className="text-xs  tracking-[0.10em] font-serif text-transparent bg-clip-text bg-gradient-to-r from-neutral-500 via-neutral-500 to-neutral-500">
-            Hola Matrizapp
+      {/* Bloque de texto y botones: abajo en móvil, izquierda en desktop */}
+      <div className="w-full max-w-xl space-y-4 lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:items-start lg:text-left">
+        <div className="flex lg:justify-start">
+          <p className="text-xs tracking-[0.10em] font-serif text-transparent bg-clip-text bg-gradient-to-r from-neutral-500 via-neutral-500 to-neutral-500">
+            Hola Matrizap
           </p>
         </div>
         <h1 className="text-4xl text-neutral-700 font-light tracking-tighter sm:text-5xl">
           Matriz de Eisenhower.
         </h1>
-        <p className="mx-auto max-w-md text-sm font-serif font-light text-neutral-500">
+        <p className="max-w-md text-sm font-serif font-light text-neutral-500 lg:mx-0">
           Separa lo urgente de lo importante por espacio de trabajo.
         </p>
 
-        <div className="flex flex-col-reverse items-center justify-center gap-3 pt-2 lg:flex-row lg:w-auto lg:pt-4">
+        <div className="flex w-full flex-col-reverse items-center justify-center gap-3 pt-2 lg:w-auto lg:flex-row lg:justify-start lg:pt-4">
           <button
             type="button"
             onClick={() => setModalOpen(true)}
