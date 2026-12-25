@@ -260,7 +260,7 @@ export default function HomePage() {
               width={20}
               height={20}
               priority
-              className="h-5 w-5 shrink-0 rounded-sm object-contain"
+              className="h-5 w-5 hidden shrink-0 rounded-sm object-contain"
             />
             <span className="col-start-2 text-center">Crear cuenta con Google</span>
           </button>
