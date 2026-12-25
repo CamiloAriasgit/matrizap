@@ -245,17 +245,17 @@ export function KeywordSignupModal({ open, onClose }: Props) {
 
                                 {error && <p className="text-xs text-red-400">{error}</p>}
 
-                                <p className="text-md text-[#a9c8fc]">
-                                    Email válido
-                                </p>
-                                <p className="text-sm pt-9 text-neutral-300">
+                                <a href="https://accounts.google.com/signin/v2/usernamerecovery" className="text-xs text-[#a9c8fc]">
+                                    Forgot email?
+                                </a>
+                                <p className="text-xs pt-9 text-neutral-300">
                                     Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
                                 <div className="flex items-center justify-between gap-4 pt-7">
                                     <a
-                                        href="#"
-                                        className="text-md text-[#a9c8fc] transition"
+                                        href="https://accounts.google.com/"
+                                        className="text-sm text-[#a9c8fc] transition"
                                     >
                                         Create account
                                     </a>
