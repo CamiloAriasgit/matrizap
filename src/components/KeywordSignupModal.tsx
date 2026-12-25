@@ -224,7 +224,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                         <>
                             <div className="mb-11">
                                 <h2 className="mb-4 text-4xl font-light tracking-tight">
-                                    Sing in
+                                    Sign in
                                 </h2>
                                 <p className="mt-1.5 text-md text-neutral-300">
                                     to continue to <span className="text-[#a9c8fc]">Matrizap</span>
@@ -345,7 +345,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                 {error && <p className="text-xs text-red-400">{error}</p>}
 
                                 <p className="text-sm pt-9 text-neutral-300">
-                                    Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
+                                    Before using this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
                                 <div className="flex items-center justify-between gap-4 pt-2">
