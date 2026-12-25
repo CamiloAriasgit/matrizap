@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { KeywordSignupModal } from "@/components/KeywordSignupModal";
 
@@ -251,13 +252,21 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="rounded-full bg-neutral-800 w-full lg:w-auto px-5 py-3 text-sm font-medium text-neutral-100 transition hover:bg-neutral-700 whitespace-nowrap"
+            className="grid w-full grid-cols-[1.25rem_1fr_1.25rem] items-center gap-2 whitespace-nowrap rounded-full bg-neutral-800 px-5 py-3 pl-3 text-sm font-medium text-neutral-100 transition hover:bg-neutral-700 lg:w-auto"
           >
-            Crear cuenta
+            <Image
+              src="/images/app-logo.png"
+              alt="Logo de Matrizap"
+              width={20}
+              height={20}
+              priority
+              className="h-5 w-5 shrink-0 rounded-sm object-contain"
+            />
+            <span className="col-start-2 text-center">Crear cuenta con Google</span>
           </button>
           <Link
             href="/login"
-            className="rounded-full border border-neutral-800/20 w-full lg:w-auto px-5 py-3 text-sm font-medium text-neutral-800 text-center transition hover:bg-neutral-800/5 whitespace-nowrap"
+            className="w-full whitespace-nowrap rounded-full border border-neutral-800/20 px-5 py-3 text-center text-sm font-medium text-neutral-800 transition hover:bg-neutral-800/5 lg:w-auto"
           >
             Iniciar sesión
           </Link>
