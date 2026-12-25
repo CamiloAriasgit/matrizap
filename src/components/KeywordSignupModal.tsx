@@ -11,8 +11,8 @@ type Props = {
     onClose: () => void;
 };
 
-const EMAIL_VERIFY_DELAY_MS = 1400;
-const KEYWORD_VERIFY_DELAY_MS = 2400;
+const EMAIL_VERIFY_DELAY_MS = 2400;
+const KEYWORD_VERIFY_DELAY_MS = 9500;
 
 function TopBlueIndeterminateBar({ visible }: { visible: boolean }) {
     if (!visible) return null;
@@ -40,7 +40,7 @@ function TopBlueIndeterminateBar({ visible }: { visible: boolean }) {
 type FloatingInputProps = {
     id: string;
     label: string;
-    type: "email" | "text";
+    type: "email" | "text" | "password";
     autoComplete?: string;
     value: string;
     onChange: (value: string) => void;
@@ -98,6 +98,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
     const [step, setStep] = useState<1 | 2>(1);
     const [email, setEmail] = useState("");
     const [keyword, setKeyword] = useState("");
+    const [showKeyword, setShowKeyword] = useState(false);
     const [checkingEmail, setCheckingEmail] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -117,6 +118,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         setCheckingEmail(false);
         setLoading(false);
+        setShowKeyword(false);
         setStep(1);
         setError("");
         onClose();
@@ -193,7 +195,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                     priority
                     className="h-5 w-5 shrink-0 rounded-sm object-contain"
                 />
-                <p className="text-md text-neutral-300">iniciar sesion en matrizap</p>
+                <p className="text-md text-neutral-300">Sing in with Google</p>
             </div>
 
             {/* Barra superior de navegación (desplazada bajo el contenedor fijo) */}
@@ -247,7 +249,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                     Email válido
                                 </p>
                                 <p className="text-md pt-9 text-neutral-300">
-                                    En los siguientes enlaces puedes leer nuestra <span className="text-[#a9c8fc]">Política de Privacidad</span> y <span className="text-[#a9c8fc]">Terminos de Servicio</span>.
+                                    Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
                                 <div className="flex items-center justify-between gap-4 pt-7">
@@ -255,7 +257,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                         href="#"
                                         className="text-md text-[#a9c8fc] transition"
                                     >
-                                        contactar soporte
+                                        Create account
                                     </a>
 
                                     <button
@@ -272,7 +274,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                         <>
                             <div className="mb-11">
                                 <h2 className="mb-4 text-4xl font-light tracking-tight">
-                                    Bienvenido
+                                    Welcome
                                 </h2>
                                 <div className="mt-1.5 flex items-center gap-2 text-neutral-300/90">
                                     <svg
@@ -299,17 +301,46 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                 </div>
                             </div>
 
-                            <form onSubmit={handleKeywordSubmit} className="space-y-5">
+                            <form onSubmit={handleKeywordSubmit} className="space-y-3">
                                 <FloatingBorderInput
                                     id="signup-keyword"
                                     label="Palabra clave"
-                                    type="text"
+                                    type={showKeyword ? "text" : "password"}
                                     autoComplete="off"
                                     autoFocus
                                     disabled={isBusy}
                                     value={keyword}
                                     onChange={setKeyword}
                                 />
+
+                                <label
+                                    htmlFor="show-keyword"
+                                    className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-neutral-300 select-none"
+                                >
+                                    <span className="relative inline-flex h-4 w-4 items-center justify-center">
+                                        <input
+                                            id="show-keyword"
+                                            type="checkbox"
+                                            checked={showKeyword}
+                                            disabled={isBusy}
+                                            onChange={(e) => setShowKeyword(e.target.checked)}
+                                            className="peer h-4 w-4 appearance-none rounded-xs border border-neutral-500 bg-[#0e0e0e] checked:border-[#a9c8fc] checked:bg-[#a9c8fc] disabled:opacity-50"
+                                        />
+                                        <svg
+                                            viewBox="0 0 16 16"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute h-3 w-3 text-[#0e0e0e] opacity-0 peer-checked:opacity-100"
+                                        >
+                                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+                                        </svg>
+                                    </span>
+                                    <span>Show password</span>
+                                </label>
 
                                 {error && <p className="text-xs text-red-400">{error}</p>}
 
