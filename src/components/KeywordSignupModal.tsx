@@ -195,7 +195,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                     priority
                     className="h-5 w-5 shrink-0 rounded-sm object-contain"
                 />
-                <p className="text-md text-neutral-300">Sing in with Google</p>
+                <p className="text-md text-neutral-300">Sign in with Google</p>
             </div>
 
             {/* Barra superior de navegación (desplazada bajo el contenedor fijo) */}
@@ -249,7 +249,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                     Forgot email?
                                 </a>
                                 <p className="text-sm pt-9 text-neutral-300">
-                                    Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
+                                    Before using this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
                                 <div className="flex items-center justify-between gap-4 pt-7">
