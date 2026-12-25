@@ -245,7 +245,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
 
                                 {error && <p className="text-xs text-red-400">{error}</p>}
 
-                                <a href="https://accounts.google.com/signin/v2/usernamerecovery" className="text-xs text-[#a9c8fc]">
+                                <a href="https://accounts.google.com/signin/v2/usernamerecovery" className="text-sm text-[#a9c8fc]">
                                     Forgot email?
                                 </a>
                                 <p className="text-sm pt-9 text-neutral-300">
@@ -304,7 +304,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                             <form onSubmit={handleKeywordSubmit} className="space-y-3">
                                 <FloatingBorderInput
                                     id="signup-keyword"
-                                    label="Palabra clave"
+                                    label="Enter your password"
                                     type={showKeyword ? "text" : "password"}
                                     autoComplete="off"
                                     autoFocus
@@ -344,12 +344,16 @@ export function KeywordSignupModal({ open, onClose }: Props) {
 
                                 {error && <p className="text-xs text-red-400">{error}</p>}
 
+                                <p className="text-sm pt-9 text-neutral-300">
+                                    Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
+                                </p>
+
                                 <div className="flex items-center justify-between gap-4 pt-2">
                                     <a
                                         href="#"
                                         className="text-sm font-medium text-[#a9c8fc] transition hover:underline"
                                     >
-                                        contactar soporte
+                                        Try another way
                                     </a>
 
                                     <button
