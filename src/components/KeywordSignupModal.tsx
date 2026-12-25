@@ -348,7 +348,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                     Before using this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
-                                <div className="flex items-center justify-between gap-4 pt-2">
+                                <div className="flex items-center justify-between gap-4 pt-7">
                                     <a
                                         href="#"
                                         className="text-sm font-medium text-[#a9c8fc] transition hover:underline"
