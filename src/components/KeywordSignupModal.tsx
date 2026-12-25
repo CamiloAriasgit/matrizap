@@ -248,7 +248,7 @@ export function KeywordSignupModal({ open, onClose }: Props) {
                                 <p className="text-md text-[#a9c8fc]">
                                     Email válido
                                 </p>
-                                <p className="text-md pt-9 text-neutral-300">
+                                <p className="text-sm pt-9 text-neutral-300">
                                     Before uding this app, you can review Matrizap's <a href="#" className="text-[#a9c8fc]">Privacy Policy</a> and <a href="#" className="text-[#a9c8fc]">Terms of Service</a>.
                                 </p>
 
